@@ -26,6 +26,23 @@ const faqs = [
   ],
   [
     {
+      question: 'Can AI coding agents use Responsively App?',
+      answer: (
+        <>
+          Yes. Responsively App 2.0 has a built-in MCP server, so agents like Claude Code, Codex
+          and Cursor can switch devices, load your dev server, interact with pages and take
+          per-device screenshots. Set it up with one click from the app, or see the{' '}
+          <a
+            href="https://github.com/responsively-org/responsively-app#mcp-server-ai-coding-agents"
+            className="underline"
+          >
+            setup guide
+          </a>
+          .
+        </>
+      ),
+    },
+    {
       question: 'Is Responsively App free?',
       answer:
         'Yes, Responsively App is free to use and open source. You can find the source code on GitHub.',
@@ -57,7 +74,7 @@ const faqs = [
           >
             GitHub repo
           </a>{' '}
-          explainng your need and we'll look into it.
+          explaining your need and we'll look into it.
         </>
       ),
     },

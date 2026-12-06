@@ -17,7 +17,7 @@ import {SponsorsAndContributors} from '@/components/SponsorsAndContributors';
 import {DownloadLinks} from '@/components/DownloadLinks';
 import {Spinner} from '@/components/Spinner';
 import {DownloadRelease, getLatestBetaRelease, parseDownloadRelease} from '@/utils/releases';
-import allDevicesSideBySide from '@/images/screenshots/all-devices-side-by-side.png';
+import gridScreenshot from '@/images/screenshots/v2/grid.png';
 
 TimeAgo.addDefaultLocale(en);
 const timeAgo = new TimeAgo('en-US');
@@ -350,7 +350,7 @@ export default function Download() {
           <div className="my-8">
             <Image
               className="w-full rounded shadow-xl"
-              src={allDevicesSideBySide}
+              src={gridScreenshot}
               alt="Responsively showing a website across multiple device previews"
               priority
               sizes="(min-width: 1024px) 67.8125rem, (min-width: 640px) 100vw, 45rem"

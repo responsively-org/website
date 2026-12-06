@@ -1,44 +1,58 @@
 import { useRef, memo } from 'react';
 import useIntersectionObserver from '@react-hook/intersection-observer'
 
+import Image from 'next/image';
 import { Tab } from '@headlessui/react';
 import clsx from 'clsx';
 
 import { Container } from '@/components/Container';
 import { Key } from '@/components/Key';
 import { Icon } from '@iconify/react';
+import inspectorScreenshot from '@/images/screenshots/v2/inspector.png';
+import deviceToolsScreenshot from '@/images/screenshots/v2/device-tools.png';
+import lightThemeScreenshot from '@/images/screenshots/v2/grid-light.png';
 
 const features = [
   {
-    name: 'One inspector for all devices',
-    summary: 'Stay on top of your design with the Unified Inspector.',
+    name: 'Element inspector',
+    summary: 'Inspect any element right in the preview.',
     description: (
       <>
-        The Unified Inspector allows you to inspect elements across all devices at once. Just press{' '}
-        <Key>Cmd/Ctrl</Key> + <Key>I</Key> to activate it and hover over any element to see its
-        details.
+        Press <Key>Cmd/Ctrl</Key> + <Key>I</Key> and hover over any element in any device to see
+        its selector, size, colors, fonts and accessibility details.
       </>
     ),
-    video: 'https://responsively-org.github.io/responsively-app/assets/video/unified-inspector.mp4',
+    image: inspectorScreenshot,
     icon: <Icon icon="ph:binoculars" fontSize={30} />,
   },
   {
-    name: 'One Click Screenshots',
-    summary: 'Take full page screenshots of all devices at once with a single click.',
+    name: 'Per-device tools',
+    summary: 'Screenshots, rotation, DevTools and more for every device.',
     description:
-      'You can also take screenshots of individual devices by clicking on the camera icon in the device toolbar. And a quick screenshot of the viewport too.',
-    video: 'https://responsively-org.github.io/responsively-app/assets/video/screenshot.mp4',
+      'Take quick or full-page screenshots of one device or all of them at once, rotate devices, open DevTools, show rulers and simulate color vision deficiencies right from each device toolbar.',
+    image: deviceToolsScreenshot,
     icon: <Icon icon="ph:camera" fontSize={30} />,
   },
   {
     name: 'Basic Browser features',
     summary: 'In addition to the above, you get all the basic browser features.',
     description:
-      'You get all the basic browser features like cookie management, local storage, session storage, bookmarks, etc. You can also use the devtools as in any browser.',
-    video: 'https://responsively-org.github.io/responsively-app/assets/video/other-features.mp4',
+      'Bookmarks, cookie and storage management, site permissions and light and dark themes are all built in. You can also use the DevTools as in any browser.',
+    image: lightThemeScreenshot,
     icon: <Icon icon="ph:browser" fontSize={30} />,
   },
 ];
+
+function FeatureMedia({ feature, sizes }) {
+  if (feature.image) {
+    return <Image className="w-full" src={feature.image} alt={feature.summary} sizes={sizes} />;
+  }
+  return (
+    <video autoPlay loop muted playsInline name="media" className="w-full">
+      <source src={feature.video} />
+    </video>
+  );
+}
 
 function Feature({ feature, isActive, className, ...props }) {
   return (
@@ -70,17 +84,7 @@ function FeaturesMobile() {
             <div className="absolute -inset-x-4 bottom-0 top-8 bg-slate-200 sm:-inset-x-6" />
             <div className="relative mx-auto w-[52.75rem] overflow-hidden rounded-xl bg-white shadow-lg shadow-slate-900/5 ring-1 ring-slate-500/10">
               <figure>
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  name="media"
-                  sizes="52.75rem"
-                  className="w-full"
-                >
-                  <source src={feature.video} />
-                </video>
+                <FeatureMedia feature={feature} sizes="52.75rem" />
                 <figcaption className="sr-only">{feature.name}</figcaption>
               </figure>
             </div>
@@ -149,11 +153,7 @@ const FeatureVideo = memo(function FeatureVideo({ feature }) {
 
   return (
     <div className="w-[52.75rem] overflow-hidden rounded-xl bg-white shadow-lg shadow-slate-900/5 ring-1 ring-slate-500/10" ref={containerRef}>
-      {lockRef.current && (
-        <video autoPlay loop muted playsInline name="media" sizes="52.75rem">
-          <source src={feature.video} />
-        </video>
-      )}
+      {lockRef.current && <FeatureMedia feature={feature} sizes="52.75rem" />}
     </div>
   )
 });
@@ -162,7 +162,7 @@ export function SecondaryFeatures() {
   return (
     <section
       id="secondary-features"
-      aria-label="Features for simplifying everyday business tasks"
+      aria-label="Utilities"
       className="pb-14 pt-20 sm:pb-20 sm:pt-32 lg:pb-32"
     >
       <Container>
