@@ -159,7 +159,7 @@ const FeatureMedia = memo(function FeatureMedia({ feature }) {
 
   return (
     <div
-      className="3xl:w-[67.8125rem] mt-10 w-[45rem] overflow-hidden rounded-xl bg-slate-50 shadow-xl shadow-emerald-900/20 sm:w-auto lg:mt-0 lg:w-[63.8125rem]"
+      className="mt-10 w-full overflow-hidden rounded-xl bg-slate-50 shadow-xl shadow-emerald-900/20 lg:mt-0 lg:w-[min(63.8125rem,calc(100%_+_(100vw_-_min(100vw,80rem))_/_2))]"
       ref={containerRef}
     >
       {lockRef.current &&
