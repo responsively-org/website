@@ -7,16 +7,13 @@ import Link from 'next/link';
 import {Icon} from '@iconify/react';
 import {SpecialSponsors} from './SpecialSponsors';
 
-const RELEASE_NOTES_URL =
-  'https://github.com/responsively-org/responsively-app/releases/tag/v2.0.0';
+const WHATS_NEW_URL = '/download#whats-new';
 
 export function Hero() {
   return (
     <Container className="pb-16 pt-20 text-center lg:pt-32">
       <Link
-        href={RELEASE_NOTES_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={WHATS_NEW_URL}
         className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-medium text-emerald-800 ring-1 ring-inset ring-emerald-600/20 hover:bg-emerald-100"
       >
         <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-semibold text-white">
@@ -69,12 +66,7 @@ export function Hero() {
       </p>
       <div className="mt-10 flex flex-wrap justify-center gap-4">
         <Button href="/download">Download Now</Button>
-        <Button
-          href={RELEASE_NOTES_URL}
-          variant="outline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <Button href={WHATS_NEW_URL} variant="outline">
           What&apos;s new in 2.0
         </Button>
         {/* <Button variant="outline">
