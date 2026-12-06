@@ -65,16 +65,46 @@ export function parseDownloadRelease(value: unknown): DownloadRelease | null {
 }
 
 const betaTag = /^v?\d+\.\d+\.\d+-beta(?:\.[0-9A-Za-z-]+)*(?:\+[0-9A-Za-z.-]+)?$/;
+const stableTag = /^v?(\d+)\.(\d+)\.(\d+)$/;
+
+const coreVersion = (tag: string): number[] | null => {
+  const match = /^v?(\d+)\.(\d+)\.(\d+)/.exec(tag);
+  return match ? match.slice(1).map(Number) : null;
+};
+
+const compareVersions = (a: number[], b: number[]): number => {
+  for (let i = 0; i < 3; i += 1) {
+    if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  return 0;
+};
 
 export function getLatestBetaRelease(value: unknown): DownloadRelease | null {
   if (!Array.isArray(value)) {
     throw new Error('Invalid releases response');
   }
 
+  // A beta is superseded once a stable release of the same or a newer version ships.
+  let newestStable: number[] | null = null;
+  for (const entry of value) {
+    const release = parseDownloadRelease(entry);
+    if (!release || release.draft || release.prerelease || !stableTag.test(release.tag_name)) {
+      continue;
+    }
+    const version = coreVersion(release.tag_name);
+    if (version && (!newestStable || compareVersions(version, newestStable) > 0)) {
+      newestStable = version;
+    }
+  }
+
   let latest: DownloadRelease | null = null;
   for (const entry of value) {
     const release = parseDownloadRelease(entry);
     if (!release || release.draft || !release.prerelease || !betaTag.test(release.tag_name)) {
+      continue;
+    }
+    const version = coreVersion(release.tag_name);
+    if (newestStable && version && compareVersions(version, newestStable) <= 0) {
       continue;
     }
     if (!latest || Date.parse(release.published_at) > Date.parse(latest.published_at)) {
