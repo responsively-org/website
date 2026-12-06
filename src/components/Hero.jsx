@@ -7,9 +7,29 @@ import Link from 'next/link';
 import {Icon} from '@iconify/react';
 import {SpecialSponsors} from './SpecialSponsors';
 
+const RELEASE_NOTES_URL =
+  'https://github.com/responsively-org/responsively-app/releases/tag/v2.0.0';
+
 export function Hero() {
   return (
     <Container className="pb-16 pt-20 text-center lg:pt-32">
+      <Link
+        href={RELEASE_NOTES_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-medium text-emerald-800 ring-1 ring-inset ring-emerald-600/20 hover:bg-emerald-100"
+      >
+        <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-semibold text-white">
+          New
+        </span>
+        <span>
+          Responsively 2.0 is here
+          <span className="hidden sm:inline">
+            : Canvas mode, Present mode and a built-in MCP server
+          </span>
+        </span>
+        <Icon icon="ph:arrow-right" aria-hidden="true" />
+      </Link>
       <h1 className="mx-auto font-display text-5xl font-medium tracking-tight text-slate-900 sm:text-7xl">
         Master the Art of Crafting Responsive Web Apps like{' '}
         <span className="relative whitespace-nowrap text-emerald-600">
@@ -49,8 +69,13 @@ export function Hero() {
       </p>
       <div className="mt-10 flex flex-wrap justify-center gap-4">
         <Button href="/download">Download Now</Button>
-        <Button href="/download#beta" variant="outline">
-          Try the beta
+        <Button
+          href={RELEASE_NOTES_URL}
+          variant="outline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          What&apos;s new in 2.0
         </Button>
         {/* <Button variant="outline">
           <Icon icon="akar-icons:github-fill" className="h-5 w-5" />

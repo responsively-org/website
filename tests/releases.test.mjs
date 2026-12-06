@@ -67,7 +67,7 @@ test('only selects published beta prereleases, excluding stable, drafts, alpha a
   const beta = release();
   assert.deepEqual(
     getLatestBetaRelease([
-      release({tag_name: 'v2.1.0', prerelease: false}),
+      release({tag_name: 'v1.18.0', prerelease: false}),
       release({tag_name: 'v2.1.0-beta.0', draft: true}),
       release({tag_name: 'v2.1.0-beta.1', prerelease: false}),
       release({tag_name: 'v2.1.0-alpha.0'}),
@@ -89,6 +89,26 @@ test('selects the newest publication date regardless of list order or version nu
   ]) {
     assert.deepEqual(getLatestBetaRelease(entries), newest);
   }
+});
+
+test('hides betas once a stable release of the same or a newer version is published', () => {
+  const stable = release({
+    tag_name: 'v2.0.0',
+    prerelease: false,
+    published_at: '2026-12-06T10:00:00Z',
+  });
+  assert.equal(getLatestBetaRelease([stable, release()]), null);
+  assert.equal(
+    getLatestBetaRelease([release({tag_name: 'v2.0.1', prerelease: false}), release()]),
+    null
+  );
+  assert.equal(
+    getLatestBetaRelease([release({tag_name: 'v2.0.0', draft: true, prerelease: false}), release()])
+      ?.tag_name,
+    'v2.0.0-beta.0'
+  );
+  const next = release({tag_name: 'v2.1.0-beta.0', published_at: '2026-12-01T10:00:00Z'});
+  assert.deepEqual(getLatestBetaRelease([stable, release(), next]), next);
 });
 
 test('distinguishes no beta from a malformed releases API response', () => {
