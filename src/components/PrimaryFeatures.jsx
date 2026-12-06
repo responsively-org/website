@@ -6,43 +6,34 @@ import { Tab } from '@headlessui/react';
 import clsx from 'clsx';
 
 import { Container } from '@/components/Container';
-import gridScreenshot from '@/images/screenshots/v2/grid.png';
-import canvasScreenshot from '@/images/screenshots/v2/canvas.png';
-import presentScreenshot from '@/images/screenshots/v2/present.png';
-import mcpScreenshot from '@/images/screenshots/v2/mcp.png';
-import deviceManagerScreenshot from '@/images/screenshots/v2/device-manager.png';
 import { BlurBG } from './BlurBG';
+
+const VIDEO_BASE = '/assets/video/v2';
 
 const features = [
   {
     title: 'All Devices at once',
     description:
       'See all devices side by side, at a glance. Every click, scroll and navigation in one device is mirrored to all the others in real time.',
-    image: gridScreenshot,
-  },
-  {
-    title: 'Canvas Layout',
-    description:
-      'A free-form workspace for your previews. Drag devices anywhere, pan and zoom around, and each suite remembers its own arrangement.',
-    image: canvasScreenshot,
-  },
-  {
-    title: 'Present Mode',
-    description:
-      'One click hides everything but your previews, perfect for demos, design reviews and screen shares.',
-    image: presentScreenshot,
+    video: `${VIDEO_BASE}/all-devices.mp4`,
   },
   {
     title: 'Built for AI Agents',
     description:
       'The built-in MCP server lets coding agents like Claude Code, Codex and Cursor switch devices, interact with pages and screenshot every preview to check your layouts.',
-    image: mcpScreenshot,
+    video: `${VIDEO_BASE}/ai-agents.mp4`,
   },
   {
     title: 'Devices & Preview Suites',
     description:
       'Pick from a large collection of device profiles or add your own, then save your favorite combinations as Preview Suites to switch between them quickly.',
-    image: deviceManagerScreenshot,
+    video: `${VIDEO_BASE}/suites.mp4`,
+  },
+  {
+    title: 'Canvas & Present Mode',
+    description:
+      'Arrange devices freely on a canvas you can pan and zoom, then present them with one click for demos, design reviews and screen shares.',
+    video: `${VIDEO_BASE}/canvas-present.mp4`,
   },
 ];
 

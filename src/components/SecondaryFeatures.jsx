@@ -8,9 +8,6 @@ import clsx from 'clsx';
 import { Container } from '@/components/Container';
 import { Key } from '@/components/Key';
 import { Icon } from '@iconify/react';
-import inspectorScreenshot from '@/images/screenshots/v2/inspector.png';
-import deviceToolsScreenshot from '@/images/screenshots/v2/device-tools.png';
-import lightThemeScreenshot from '@/images/screenshots/v2/grid-light.png';
 
 const features = [
   {
@@ -22,7 +19,7 @@ const features = [
         its selector, size, colors, fonts and accessibility details.
       </>
     ),
-    image: inspectorScreenshot,
+    video: '/assets/video/v2/inspector.mp4',
     icon: <Icon icon="ph:binoculars" fontSize={30} />,
   },
   {
@@ -30,7 +27,7 @@ const features = [
     summary: 'Screenshots, rotation, DevTools and more for every device.',
     description:
       'Take quick or full-page screenshots of one device or all of them at once, rotate devices, open DevTools, show rulers and simulate color vision deficiencies right from each device toolbar.',
-    image: deviceToolsScreenshot,
+    video: '/assets/video/v2/device-tools.mp4',
     icon: <Icon icon="ph:camera" fontSize={30} />,
   },
   {
@@ -38,7 +35,7 @@ const features = [
     summary: 'In addition to the above, you get all the basic browser features.',
     description:
       'Bookmarks, cookie and storage management, site permissions and light and dark themes are all built in. You can also use the DevTools as in any browser.',
-    image: lightThemeScreenshot,
+    video: '/assets/video/v2/browser-features.mp4',
     icon: <Icon icon="ph:browser" fontSize={30} />,
   },
 ];
