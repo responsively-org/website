@@ -6,34 +6,43 @@ import { Tab } from '@headlessui/react';
 import clsx from 'clsx';
 
 import { Container } from '@/components/Container';
-import allDevicesSideBySide from '@/images/screenshots/all-devices-side-by-side.png';
+import gridScreenshot from '@/images/screenshots/v2/grid.png';
+import canvasScreenshot from '@/images/screenshots/v2/canvas.png';
+import presentScreenshot from '@/images/screenshots/v2/present.png';
+import mcpScreenshot from '@/images/screenshots/v2/mcp.png';
+import deviceManagerScreenshot from '@/images/screenshots/v2/device-manager.png';
 import { BlurBG } from './BlurBG';
 
 const features = [
   {
     title: 'All Devices at once',
     description:
-      "See all devices at once, side-by-side. No more fiddling around with the devtools resizer. It's all there, at a glance.",
-    image: allDevicesSideBySide,
+      'See all devices side by side, at a glance. Every click, scroll and navigation in one device is mirrored to all the others in real time.',
+    image: gridScreenshot,
   },
   {
-    title: 'Mirrored Interactions',
+    title: 'Canvas Layout',
     description:
-      'Any click, scroll or navigation that you perform in one device will be replicated to all devices in real-time.',
-    video:
-      'https://responsively-org.github.io/responsively-app/assets/video/interactions-mirrored.mp4',
+      'A free-form workspace for your previews. Drag devices anywhere, pan and zoom around, and each suite remembers its own arrangement.',
+    image: canvasScreenshot,
   },
   {
-    title: 'Quick Context Switching',
+    title: 'Present Mode',
     description:
-      "Save your favorite device combinations as Preview Suites and quickly switch between them when you're testing.",
-    video: 'https://responsively-org.github.io/responsively-app/assets/video/preview-suites.mp4',
+      'One click hides everything but your previews, perfect for demos, design reviews and screen shares.',
+    image: presentScreenshot,
   },
   {
-    title: 'Extensive Device Profiles',
+    title: 'Built for AI Agents',
     description:
-      'Responsively comes with a large collection of device profiles out of the box. You can also add your own custom devices.',
-    video: 'https://responsively-org.github.io/responsively-app/assets/video/device-manager.mp4',
+      'The built-in MCP server lets coding agents like Claude Code, Codex and Cursor switch devices, interact with pages and screenshot every preview to check your layouts.',
+    image: mcpScreenshot,
+  },
+  {
+    title: 'Devices & Preview Suites',
+    description:
+      'Pick from a large collection of device profiles or add your own, then save your favorite combinations as Preview Suites to switch between them quickly.',
+    image: deviceManagerScreenshot,
   },
 ];
 
@@ -58,7 +67,7 @@ export function PrimaryFeatures() {
   return (
     <section
       id="features"
-      aria-label="Features for running your books"
+      aria-label="Features"
       className="relative overflow-hidden pb-28 pt-20 sm:py-32"
     >
       <BlurBG />
@@ -211,7 +220,7 @@ const FeatureMedia = memo(function FeatureMedia({ feature }) {
           <Image
             className="w-full"
             src={feature.image}
-            alt="Feature visual"
+            alt={feature.title}
             priority
             sizes="(min-width: 1024px) 67.8125rem, (min-width: 640px) 100vw, 45rem"
           />
