@@ -28,7 +28,7 @@ export function Hero() {
         <Icon icon="ph:arrow-right" aria-hidden="true" />
       </Link>
       <h1 className="mx-auto font-display text-5xl font-medium tracking-tight text-slate-900 sm:text-7xl">
-        Master the Art of Crafting Responsive Web Apps like{' '}
+        Build Responsive Web Apps like{' '}
         <span className="relative whitespace-nowrap text-emerald-600">
           <svg
             aria-hidden="true"
@@ -49,11 +49,12 @@ export function Hero() {
             </defs>
           </svg>
 
-          <span className="relative">a Pro!</span>
-        </span>{' '}
+          <span className="relative">a Pro</span>
+        </span>
+        , with your AI Agent
       </h1>
-      <p className="mx-auto mt-6 max-w-2xl text-lg tracking-tight text-slate-700">
-        A must-have DevTool for all web developers that will make your job easier. <br />
+      <p className="mx-auto mt-10 max-w-2xl text-lg tracking-tight text-slate-700">
+        The browser for responsive web development, for you and your AI agents. <br />
         And it&apos;s free and{' '}
         <Link
           href="https://github.com/responsively-org/responsively-app"

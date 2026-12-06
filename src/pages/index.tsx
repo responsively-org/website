@@ -28,7 +28,7 @@ export default function Home() {
         <title>Responsively App - A web developer's browser</title>
         <meta
           name="description"
-          content="A dev-tool that aids faster and precise responsive web development."
+          content="The browser for responsive web development, for you and your AI coding agents. Free and open source."
         />
         <link rel="canonical" href="https://responsively.app/" />
       </Head>
