@@ -8,7 +8,7 @@ import clsx from 'clsx';
 import { Container } from '@/components/Container';
 import { BlurBG } from './BlurBG';
 
-const VIDEO_BASE = '/assets/video/v2';
+const VIDEO_BASE = 'https://responsively-org.github.io/responsively-app/assets/video/v2';
 
 const features = [
   {
