@@ -29,6 +29,7 @@ export function Hero() {
       </Link>
       <h1 className="mx-auto font-display text-5xl font-medium tracking-tight text-slate-900 sm:text-7xl">
         Build Responsive Web Apps like{' '}
+        <span className="whitespace-nowrap">a Pro,</span> with{' '}
         <span className="relative whitespace-nowrap text-emerald-600">
           <svg
             aria-hidden="true"
@@ -49,9 +50,8 @@ export function Hero() {
             </defs>
           </svg>
 
-          <span className="relative">a Pro</span>
+          <span className="relative">your AI Agent</span>
         </span>
-        , with your AI Agent
       </h1>
       <p className="mx-auto mt-10 max-w-2xl text-lg tracking-tight text-slate-700">
         The browser for responsive web development, for you and your AI agents. <br />
